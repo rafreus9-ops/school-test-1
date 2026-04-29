@@ -1,0 +1,696 @@
+/* ========================================
+   بوابة الطالب - تصميم احترافي
+======================================== */
+:root {
+    --primary-color: #00b894;
+    --secondary-color: #00cec9;
+    --success-color: #00b894;
+    --warning-color: #fdcb6e;
+    --danger-color: #e17055;
+    --dark-color: #2d3436;
+    --light-color: #f8f9fa;
+    --white: #ffffff;
+    --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--gradient);
+    min-height: 100vh;
+    padding: 20px;
+    direction: rtl;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: slideIn 0.8s ease-out;
+}
+
+.header {
+    background: var(--gradient);
+    color: var(--white);
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '🎓';
+    position: absolute;
+    font-size: 6em;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.header h1 {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.header p {
+    font-size: 1.3em;
+    opacity: 0.95;
+}
+
+.section {
+    padding: 50px 40px;
+    display: none;
+}
+
+.section.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--dark-color);
+    font-size: 16px;
+}
+
+input, select {
+    width: 100%;
+    padding: 18px 25px;
+    border: 3px solid #e9ecef;
+    border-radius: 15px;
+    font-size: 18px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: var(--white);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.1), inset 0 2px 4px rgba(0,0,0,0.05);
+    transform: translateY(-2px);
+}
+
+.btn {
+    width: 100%;
+    padding: 20px;
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+    border-radius: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 10px;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn:active {
+    transform: translateY(-2px);
+}
+
+.student-info {
+    background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--success-color);
+}
+
+.student-info h3 {
+    color: var(--dark-color);
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.progress {
+    background: #e9ecef;
+    height: 12px;
+    border-radius: 10px;
+    margin: 30px 0;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--gradient);
+    width: 0%;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+.progress-text {
+    text-align: center;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-top: 10px;
+}
+
+.question {
+    margin-bottom: 40px;
+    padding: 30px;
+    background: var(--light-color);
+    border-radius: 20px;
+    border-right: 6px solid var(--primary-color);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.question:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.question h3 {
+    color: var(--dark-color);
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.options {
+    display: grid;
+    gap: 15px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.option:hover {
+    transform: translateX(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(0,184,148,0.2);
+}
+
+.option.selected {
+    background: var(--gradient);
+    color: var(--white);
+    border-color: var(--success-color);
+    transform: scale(1.02);
+}
+
+.option input[type="radio"] {
+    display: none;
+}
+
+.option::before {
+    content: '○';
+    font-size: 1.5em;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+}
+
+.option.selected::before {
+    content: '●';
+    color: var(--white);
+}
+
+.result {
+    text-align: center;
+    padding: 60px 40px;
+}
+
+.final-score {
+    font-size: 5em;
+    font-weight: 900;
+    margin: 30px 0;
+    line-height: 1;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.excellent { color: var(--success-color); }
+.good { color: #0984e3; }
+.fail { color: var(--danger-color); }
+
+.result-message {
+    font-size: 1.5em;
+    margin: 30px 0;
+    padding: 25px;
+    background: var(--light-color);
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.back-btn {
+    background: #6c757d;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.timer {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: var(--gradient);
+    color: var(--white);
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .header h1 { font-size: 2.2em; }
+    .section { padding: 30px 20px; }
+    .question { padding: 20px; }
+    .final-score { font-size: 3.5em; }
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الطالب - الاختبار الإلكتروني</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+    <div class="timer" id="timer">⏱️ 10:00</div>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>📚 بوابة الطالب</h1>
+                <p>الاختبار الإلكتروني المتقدم</p>
+            </div>
+        </div>
+
+        <!-- قسم تسجيل الدخول -->
+        <div class="section active" id="loginSection">
+            <div class="form-group">
+                <label>👤 اسم الطالب:</label>
+                <input type="text" id="studentNameInput" placeholder="أدخل اسمك الكامل">
+            </div>
+            <div class="form-group">
+                <label>🏫 الصف:</label>
+                <select id="studentClassInput">
+                    <option value="">اختر الصف</option>
+                    <option value="أول ابتدائي">أول ابتدائي</option>
+                    <option value="ثاني ابتدائي">ثاني ابتدائي</option>
+                    <option value="ثالث ابتدائي">ثالث ابتدائي</option>
+                </select>
+            </div>
+            <button class="btn" onclick="studentApp.startExam()">🚀 ابدأ الاختبار</button>
+        </div>
+
+        <!-- قسم الاختبار -->
+        <div class="section" id="examSection">
+            <div class="student-info" id="studentInfo">
+                <h3>مرحباً بك!</h3>
+                <p>استعد للاختبار 📝</p>
+            </div>
+            
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">السؤال 1 من 10</div>
+            
+            <div id="questionsContainer"></div>
+            <button class="btn" id="nextBtn" onclick="studentApp.nextQuestion()">التالي ➡️</button>
+            <button class="btn" id="submitBtn" onclick="studentApp.submitExam()" style="display:none;">✅ إنهاء الاختبار</button>
+        </div>
+
+        <!-- قسم النتائج -->
+        <div class="section" id="resultSection">
+            <div class="student-info" id="resultStudentInfo"></div>
+            <div class="result">
+                <div class="final-score" id="finalScore">0</div>
+                <div class="result-message" id="resultMessage"></div>
+                <button class="btn" onclick="studentApp.restartExam()">🔄 اختبار جديد</button>
+                <button class="btn back-btn" onclick="window.open('teacher.html', '_blank')">👨‍🏫 لوحة الأستاذ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="student.js"></script>
+</body>
+</html>
+// ========================================
+// بوابة الطالب - JavaScript متقدم
+// ========================================
+
+class StudentApp {
+    constructor() {
+        this.questions = [
+            {
+                question: "ما عاصمة المملكة العربية السعودية؟",
+                options: ["الرياض ✓", "جدة", "الدمام", "الطائف"],
+                correct: 0,
+                points: 10
+            },
+            {
+                question: "كم عدد أركان الإسلام؟",
+                options: ["4", "5 ✓", "6", "7"],
+                correct: 1,
+                points: 10
+            },
+            {
+                question: "ما اسم أول سورة في القرآن الكريم؟",
+                options: ["الفاتحة ✓", "البقرة", "آل عمران", "النساء"],
+                correct: 0,
+                points: 10
+            },
+            {
+                question: "من هو خال الرسول صلى الله عليه وسلم؟",
+                options: ["أبو بكر", "عبد المطلب", "أبو طالب ✓", "الحمزة"],
+                correct: 2,
+                points: 10
+            },
+            {
+                question: "كم عدد أيام الأسبوع؟",
+                options: ["6", "7 ✓", "8", "5"],
+                correct: 1,
+                points: 10
+            },
+            {
+                question: "ما لون السماء في النهار؟",
+                options: ["أزرق ✓", "أحمر", "أصفر", "أخضر"],
+                correct: 0,
+                points: 10
+            },
+            {
+                question: "من هو أول خليفة مسلم؟",
+                options: ["عمر", "أبو بكر ✓", "عثمان", "علي"],
+                correct: 1,
+                points: 10
+            },
+            {
+                question: "كم عدد أشهر الحج؟",
+                options: ["10", "12", "4 ✓", "6"],
+                correct: 2,
+                points: 10
+            },
+            {
+                question: "ما اسم النبي في الإسلام؟",
+                options: ["عيسى", "موسى", "محمد ✓", "إبراهيم"],
+                correct: 2,
+                points: 10
+            },
+            {
+                question: "ما هي الكعكة؟",
+                options: ["فاكهة", "حلوى ✓", "خضروات", "مشروب"],
+                correct: 1,
+                points: 10
+            }
+        ];
+        
+        this.currentStudent = {};
+        this.currentAnswers = [];
+        this.currentQuestion = 0;
+        this.score = 0;
+        this.timer = 600; // 10 دقائق
+        this.timerInterval = null;
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.startTimer();
+    }
+
+    bindEvents() {
+        document.getElementById('studentNameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.startExam();
+        });
+    }
+
+    startExam() {
+        const name = document.getElementById('studentNameInput').value.trim();
+        const className = document.getElementById('studentClassInput').value;
+
+        if (!name || !className) {
+            this.showNotification('⚠️ يرجى ملء جميع البيانات', 'warning');
+            return;
+        }
+
+        this.currentStudent = { name, class: className };
+        this.showSection('examSection');
+        this.updateStudentInfo();
+        this.showQuestion();
+    }
+
+    showSection(sectionId) {
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(sectionId).classList.add('active');
+    }
+
+    updateStudentInfo() {
+        document.getElementById('studentInfo').innerHTML = `
+            <h3>مرحباً ${this.currentStudent.name}!</h3>
+            <p>الصف: ${this.currentStudent.class} | ⏱️ وقت المتبقي: <span id="examTimer">10:00</span></p>
+        `;
+    }
+
+    showQuestion() {
+        if (this.currentQuestion >= this.questions.length) {
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'block';
+            return;
+        }
+
+        const q = this.questions[this.currentQuestion];
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = `
+            <div class="question">
+                <h3>سؤال ${this.currentQuestion + 1}: ${q.question}</h3>
+                <div class="options">
+                    ${q.options.map((option, index) => `
+                        <div class="option" onclick="studentApp.selectAnswer(${index}, this)" data-index="${index}">
+                            ${option}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+
+        this.updateProgress();
+    }
+
+    selectAnswer(index, element) {
+        // إزالة التحديد السابق
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.classList.remove('selected');
+        });
+        
+        // تحديد الإجابة الجديدة
+        element.classList.add('selected');
+        this.currentAnswers[this.currentQuestion] = index;
+    }
+
+    nextQuestion() {
+        if (this.currentAnswers[this.currentQuestion] === undefined) {
+            this.showNotification('⚠️ يرجى اختيار إجابة', 'warning');
+            return;
+        }
+        
+        this.currentQuestion++;
+        this.showQuestion();
+    }
+
+    updateProgress() {
+        const progress = ((this.currentQuestion + 1) / this.questions.length) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+        document.getElementById('progressText').textContent = 
+            `السؤال ${this.currentQuestion + 1} من ${this.questions.length}`;
+    }
+
+    submitExam() {
+        if (this.currentAnswers[this.currentQuestion] === undefined) {
+            this.showNotification('⚠️ يرجى إجابة جميع الأسئلة', 'warning');
+            return;
+        }
+
+        this.clearTimer();
+        
+        // حساب النتيجة
+        this.score = 0;
+        this.questions.forEach((q, index) => {
+            if (this.currentAnswers[index] === q.correct) {
+                this.score += q.points;
+            }
+        });
+
+        const percentage = Math.round((this.score / 100) * 100);
+        
+        // حفظ النتيجة للأستاذ
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+        students.push({
+            id: Date.now(),
+            name: this.currentStudent.name,
+            class: this.currentStudent.class,
+            grade: percentage,
+            date: new Date().toLocaleDateString('ar-SA'),
+            timestamp: Date.now()
+        });
+        localStorage.setItem('students', JSON.stringify(students));
+
+        this.showResults(percentage);
+    }
+
+    showResults(percentage) {
+        this.showSection('resultSection');
+        
+        document.getElementById('resultStudentInfo').innerHTML = `
+            <h3>${this.currentStudent.name}</h3>
+            <p>الصف: ${this.currentStudent.class}</p>
+            <p>التاريخ: ${new Date().toLocaleDateString('ar-SA')}</p>
+        `;
+
+        const scoreEl = document.getElementById('finalScore');
+        const messageEl = document.getElementById('resultMessage');
+        
+        scoreEl.textContent = percentage;
+        scoreEl.className = 'final-score ' + (percentage >= 90 ? 'excellent' : percentage >= 75 ? 'good' : 'fail');
+        
+        let message = '';
+        let emoji = '';
+        if (percentage >= 90) {
+            message = '🎉 ممتاز جداً! عمل رائع 👏';
+            emoji = '🥇';
+        } else if (percentage >= 75) {
+            message = '👍 جيد جداً! استمر في التميز ✨';
+            emoji = '🥈';
+        } else if (percentage >= 60) {
+            message = '📚 جيد! حاول تحسين النتيجة المرة القادمة 💪';
+            emoji = '🥉';
+        } else {
+            message = '💔 لا تيأس! النجاح يأتي بالمثابرة 🌟';
+            emoji = '😊';
+        }
+        
+        messageEl.innerHTML = `<div style="font-size: 2em; margin-bottom: 15px;">${emoji}</div>${message}`;
+        
+        this.showNotification(`✅ تم حفظ نتيجتك ${percentage}% لدى الأستاذ!`, 'success');
+    }
+
+    restartExam() {
+        this.currentQuestion = 0;
+        this.currentAnswers = [];
+        this.score = 0;
+        this.timer = 600;
+        this.showSection('loginSection');
+        document.getElementById('studentNameInput').focus();
+        this.startTimer();
+    }
+
+    startTimer() {
+        this.clearTimer();
+        this.timerInterval = setInterval(() => {
+            if (this.timer <= 0) {
+                this.submitExam();
+                return;
+            }
+            this.timer--;
+            const minutes = Math.floor(this.timer / 60);
+            const seconds = this.timer % 60;
+            document.getElementById('timer').textContent = 
+                `⏱️ ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }, 1000);
+    }
+
+    clearTimer() {
+        if (this.timerInterval) {
+            clearInterval(this.timerInterval);
+            this.timerInterval = null;
+        }
+    }
+
+    showNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 20px 30px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            z-index: 10000;
+            transform: translateX(100%);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: ${type === 'success' ? '#00b894' : '#e17055'};
+            max-width: 350px;
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        requestAnimationFrame(() => {
+            notification.style.transform = 'translateX(0)';
+        });
+        
+        setTimeout(() => {
+            notification.style.transform = 'translateX(100%)';
+            setTimeout(() => document.body.removeChild(notification), 400);
+        }, 4000);
+    }
+}
+
+// تهيئة التطبيق
+document.addEventListener('DOMContentLoaded', () => {
+    window.studentApp = new StudentApp();
+});
